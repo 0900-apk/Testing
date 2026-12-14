@@ -1,0 +1,16 @@
+[app]
+title = Backtest Lab
+package.name = backtestlab
+package.domain = org.example
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas,csv,json
+version = 1.0.0
+requirements = python3,kivy,pandas,numpy,plyer
+orientation = portrait
+fullscreen = 0
+
+android.api = 35
+android.minapi = 23
+android.archs = arm64-v8a
+android.accept_sdk_license = True
+android.permissions = READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE

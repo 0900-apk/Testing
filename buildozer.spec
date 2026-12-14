@@ -9,7 +9,8 @@ requirements = python3,kivy,pandas,numpy,plyer
 orientation = portrait
 fullscreen = 0
 
-android.api = 35
+android.api = 33
+android.build_tools_version = 34.0.0
 android.minapi = 23
 android.archs = arm64-v8a
 android.accept_sdk_license = True

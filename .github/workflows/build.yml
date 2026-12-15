@@ -41,7 +41,6 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36
           buildozer -v android debug > build.log 2>&1 || {
-                      buildozer -v android debug > build.log 2>&1 || {
             grep -n -B2 -A6 "error:" build.log | tail -n 80
             exit 1
           }

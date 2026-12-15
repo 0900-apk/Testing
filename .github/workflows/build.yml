@@ -37,14 +37,12 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
 
       - name: Build APK
-        env:
-          JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
         run: |
           pip install --upgrade pip
           pip install buildozer cython==0.29.36
           buildozer -v android debug > build.log 2>&1 || {
-            n=$(grep -n "Command failed" build.log | tail -1 | cut -d: -f1)
-            sed -n "$((n-70)),$((n+2))p" build.log
+                      buildozer -v android debug > build.log 2>&1 || {
+            grep -n -B2 -A6 "error:" build.log | tail -n 80
             exit 1
           }
 

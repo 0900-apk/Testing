@@ -138,6 +138,7 @@ class BacktestApp(App):
         buttons.add_widget(self.make_button("Запустить CSV", lambda *_: self.start_test(False)))
         content.add_widget(buttons)
         content.add_widget(self.make_button("Экспорт сделок CSV", self.export_trades))
+        content.add_widget(self.make_button("Сигнал XAUUSD (M5)", self.live_signal))
         note = Label(
             text="Только историческое тестирование. Приложение не подключается к брокеру и не совершает сделки.",
             size_hint_y=None, height=dp(54), font_size="12sp", color=(0.75, 0.78, 0.82, 1)
@@ -247,7 +248,18 @@ class BacktestApp(App):
         path = os.path.join(self.user_data_dir, "trades_export.csv")
         self.last_trades.to_csv(path, index=False)
         self.show_popup("Экспорт готов", f"Файл сохранён:\n{path}")
+    def live_signal(self, *_):
+        self.status.text = "Загружаю свечи…"
+        threading.Thread(target=self.live_worker, daemon=True).start()
 
+    def live_worker(self):
+        text = get_signal()
+        Clock.schedule_once(lambda dt: self.show_live(text))
+
+    def show_live(self, text):
+        self.status.text = "Сигнал обновлён"
+        self.metrics.text = text
+        self.show_popup("Сигнал", text)
     def show_popup(self, title, message):
         box = BoxLayout(orientation="vertical", padding=dp(12), spacing=dp(10))
         lbl = Label(text=message)

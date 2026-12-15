@@ -42,7 +42,11 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install buildozer cython==0.29.36
-          buildozer -v android debug > build.log 2>&1 || { tail -n 60 build.log; exit 1; }
+          buildozer -v android debug > build.log 2>&1 || {
+            n=$(grep -n "Command failed" build.log | tail -1 | cut -d: -f1)
+            sed -n "$((n-70)),$((n+2))p" build.log
+            exit 1
+          }
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

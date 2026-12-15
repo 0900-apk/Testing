@@ -32,6 +32,8 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
 
       - name: Build APK
+        env:
+            JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
         run: |
           pip install --upgrade pip
           pip install buildozer cython==0.29.36

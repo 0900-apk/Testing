@@ -5,7 +5,7 @@ package.domain = org.example
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,csv,json
 version = 1.0.0
-requirements = python3,kivy==2.3.0,numpy,plyer
+requirements = python3==3.10.14,hostpython3==3.10.14,kivy==2.3.0,numpy,plyer
 orientation = portrait
 fullscreen = 0
 
